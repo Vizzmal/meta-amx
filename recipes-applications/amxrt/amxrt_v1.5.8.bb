@@ -33,9 +33,3 @@ RDEPENDS_${PN} += "libevent"
 RDEPENDS_${PN} += "yajl"
 
 FILES_${PN} += "${BINDIR}/${COMPONENT}"
-
-do_install_append() {
-
-   echo "install links"
-   ln -s ./${COMPONENT} ${D}${bindir}/cthulhu
-}

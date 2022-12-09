@@ -1,13 +1,13 @@
 
 
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxt.git;protocol=https;nobranch=1"
-SRCREV = "v0.1.40"
+SRCREV = "v0.1.62"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm-dependencies
 
 SUMMARY = "Common patterns implementation"
 LICENSE += "SAH & BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=6bb6609ec7c25caf8b7b0eb6ed4480cf"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
 
 COMPONENT = "libamxt"
 
