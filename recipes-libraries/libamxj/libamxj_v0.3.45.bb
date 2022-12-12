@@ -3,7 +3,7 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxj.git;protocol=https;nobranch=1"
 SRCREV = "v0.3.45"
 S = "${WORKDIR}/git"
-inherit pkgconfig config-prpl-lcm-dependencies
+inherit pkgconfig config-ambiorix
 
 SUMMARY = "JSON parser & generator using yajl and libamxc variants"
 LICENSE += "SAH & BSD-2-Clause-Patent"

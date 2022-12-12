@@ -1,11 +1,9 @@
 
 
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/applications/amxrt.git;protocol=https;nobranch=1"
-#          file://0001-include-priv-main.patch \
-#          file://0002-src-config.patch"
 SRCREV = "v1.5.8"
 S = "${WORKDIR}/git"
-inherit pkgconfig config-prpl-lcm-dependencies
+inherit pkgconfig config-ambiorix
 
 SUMMARY = "Data model runtime"
 LICENSE += "SAH & BSD-2-Clause-Patent"

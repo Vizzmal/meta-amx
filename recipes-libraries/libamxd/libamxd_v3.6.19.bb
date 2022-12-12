@@ -2,11 +2,9 @@
 
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxd.git;protocol=https;nobranch=1 \
           " 
-#TODO apply patch #file://001-default-rpc_get-must-be-able-to-support-parameter-paths.patch "
-
 SRCREV = "v3.6.19"
 S = "${WORKDIR}/git"
-inherit pkgconfig config-prpl-lcm-dependencies
+inherit pkgconfig config-ambiorix
 
 SUMMARY = "Data model C-API"
 LICENSE += "BSD-2-Clause-Patent"

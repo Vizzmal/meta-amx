@@ -1,4 +1,4 @@
-# Class for meta-config-prpl-lcm-dependencies building configuration
+# Class for amx building configuration
 
 EXTRA_OEMAKE += "DEST=${D} \
                  PREFIX=${prefix} \

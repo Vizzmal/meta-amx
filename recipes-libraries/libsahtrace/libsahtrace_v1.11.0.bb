@@ -9,8 +9,7 @@ DESCRIPTION = "This library is created to provide a simple and flexible system w
 LICENSE += "SAH & BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
 
-SRC_URI = "git://gitlab.com/prpl-foundation/components/core/libraries/libsahtrace.git;protocol=https;nobranch=1 \
-           file://0001-libsahtrace-traceLvl-999.patch"
+SRC_URI = "git://gitlab.com/prpl-foundation/components/core/libraries/libsahtrace.git;protocol=https;nobranch=1"
 
 SRCREV = "v1.11.0"
 S = "${WORKDIR}/git"

@@ -2,7 +2,7 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxb.git;protocol=https;nobranch=1"
 SRCREV = "v4.2.23"
 S = "${WORKDIR}/git"
-inherit pkgconfig config-prpl-lcm-dependencies
+inherit pkgconfig config-ambiorix
 
 SUMMARY = "Bus agnostic C API (mediator)"
 LICENSE += "BSD-2-Clause-Patent"

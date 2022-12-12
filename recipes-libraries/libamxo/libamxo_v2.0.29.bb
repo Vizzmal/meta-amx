@@ -3,7 +3,7 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxo.git;protocol=https;nobranch=1"
 SRCREV = "v2.0.29"
 S = "${WORKDIR}/git"
-inherit pkgconfig config-prpl-lcm-dependencies
+inherit pkgconfig config-ambiorix
 
 SUMMARY = "Ambiorix Object Definition Language library"
 LICENSE += "SAH & BSD-2-Clause-Patent"

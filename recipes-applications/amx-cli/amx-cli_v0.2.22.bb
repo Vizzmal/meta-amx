@@ -3,7 +3,7 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/applications/amx-cli.git;protocol=https;nobranch=1"
 SRCREV = "v0.2.22"
 S = "${WORKDIR}/git"
-inherit pkgconfig config-prpl-lcm-dependencies
+inherit pkgconfig config-ambiorix
 
 SUMMARY = "Ambiorix interactive CLI"
 LICENSE += "SAH & BSD-2-Clause-Patent"
