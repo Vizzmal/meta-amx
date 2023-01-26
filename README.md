@@ -1,5 +1,6 @@
 # meta-amx
-External yocto layer for Prpl Ambiorix components and dependencies
+External yocto layer for Prpl Ambiorix components and dependencies.  
+Runs ubusd systemd service as default ambiorix IPC method.
 
 ### Usage
 

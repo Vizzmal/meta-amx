@@ -9,6 +9,7 @@ DEPENDS = "json-c libubox"
 SRC_URI = "\
           git://git.openwrt.org/project/ubus.git;protocol=https;nobranch=1; \
           file://0001-lua5.3-support.patch \
+          file://ubusd.service \
           "
 
 SRCREV = "d35df8adda873dc75d876f72b78e84db8cfa72ee"
@@ -18,7 +19,7 @@ ABI_VERSION = "20191227"
 S = "${WORKDIR}/git"
 IMAGE = "${WORKDIR}/image"
 
-inherit cmake openwrt-lua openwrt-virtual-runtimes pkgconfig
+inherit cmake openwrt-lua openwrt-virtual-runtimes pkgconfig systemd
 
 EXTRA_OECMAKE += "\
                 -DCMAKE_INSTALL_LIBDIR:PATH=/lib \
@@ -26,11 +27,16 @@ EXTRA_OECMAKE += "\
 
 FILES_${PN} += "/usr/sbin/ubusd"
 
+SYSTEMD_AUTO_ENABLE = "enable"
+SYSTEMD_SERVICE_${PN} = "ubusd.service"
+FILES_${PN} += "${systemd_unitdir}/system/ubusd.service"
+
 do_install_append () {
     install -dm 0755 ${D}/sbin
     ln -s /usr/bin/ubusd ${D}/sbin/ubusd
     install -m 0755 ${WORKDIR}/build/ubusd  ${D}${bindir}
     install -m 0755 ${WORKDIR}/build/ubusd  ${D}${sbindir}
+    install -D -m 0644 ${WORKDIR}/ubusd.service ${D}${systemd_unitdir}/system/ubusd.service
 
     install -m 0755 ${S}/lua/publisher.lua ${D}${bindir}
     install -m 0755 ${S}/lua/subscriber.lua ${D}${bindir}

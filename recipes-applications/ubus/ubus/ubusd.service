@@ -1,0 +1,12 @@
+[Unit]
+Description=LCM Ubusd
+After=dbus.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ubusd
+ExecStartPost=/bin/sleep 1
+
+[Install]
+WantedBy=multi-user.target
+
