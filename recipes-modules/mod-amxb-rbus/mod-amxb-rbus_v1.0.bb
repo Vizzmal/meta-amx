@@ -24,3 +24,6 @@ RDEPENDS_${PN} += "rbus"
 FILES_${PN} += "/usr/bin/mods/amxb/${COMPONENT}.so"
 FILES_${PN} += "${LIBDIR}/libamxb_rbus${SOLIBS}"
 FILES_${PN}-dev += "${LIBDIR}/libamxb_rbus${SOLIBSDEV}"
+
+# Ensure rbus.h is found during compilation
+CFLAGS += " -isystem${STAGING_INCDIR}/rbus "
