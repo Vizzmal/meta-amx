@@ -1,23 +1,23 @@
 
 
-SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxj.git;protocol=https;nobranch=1"
-SRCREV = "v0.3.45"
+SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxm.git;protocol=https;nobranch=1"
+SRCREV = "v0.0.52"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
-SUMMARY = "JSON parser & generator using yajl and libamxc variants"
+SUMMARY = "modularity api, simplifies creation of add-ons (plug-ins, modules)"
 LICENSE += "SAH & BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
 
-COMPONENT = "libamxj"
+COMPONENT = "libamxm"
 
 
 DEPENDS += "libamxc"
-DEPENDS += "yajl"
+DEPENDS += "libamxp"
 
 RDEPENDS_${PN} += "libamxc"
-RDEPENDS_${PN} += "yajl"
+RDEPENDS_${PN} += "libamxp"
 
-FILES_${PN}-dev += "${INCLUDEDIR}/amxj/*.h"
+FILES_${PN}-dev += "${INCLUDEDIR}/amxm/*.h"
 FILES_${PN} += "${LIBDIR}/${COMPONENT}${SOLIBS}"
 FILES_${PN}-dev += "${LIBDIR}/${COMPONENT}${SOLIBSDEV}"
