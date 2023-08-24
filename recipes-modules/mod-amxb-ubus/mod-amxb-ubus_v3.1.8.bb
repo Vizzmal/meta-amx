@@ -1,13 +1,13 @@
 
 
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/modules/amxb_backends/amxb_ubus.git;protocol=https;nobranch=1"
-SRCREV = "v3.0.32"
+SRCREV = "v3.1.8"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
 SUMMARY = "Ubus Backend"
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 COMPONENT = "mod-amxb-ubus"
 

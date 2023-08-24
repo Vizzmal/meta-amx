@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/components/core/libraries/libsahtrace.git;protocol=https;nobranch=1"
 
-SRCREV = "v1.11.0"
+SRCREV = "v1.12.0"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-sah-trace
 
