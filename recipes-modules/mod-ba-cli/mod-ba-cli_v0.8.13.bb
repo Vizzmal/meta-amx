@@ -1,7 +1,6 @@
 
 SUMMARY = "Bus Agnostic Interactive CLI"
-SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/modules/amx_cli/mod-ba-cli.git;protocol=https;nobranch=1 \
-            "
+SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/modules/amx_cli/mod-ba-cli.git;protocol=https;nobranch=1"
 
 SRCREV = "c6768e119b5a744de680db879960a23768e7fa33"
 S = "${WORKDIR}/git"
