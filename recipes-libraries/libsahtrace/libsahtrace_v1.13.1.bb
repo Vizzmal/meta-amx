@@ -17,7 +17,10 @@ inherit pkgconfig config-sah-trace
 
 COMPONENT = "libsahtrace"
 
+FILES_SOLIBSDEV = ""
 FILES_${PN}-dev += "${INCLUDEDIR}/debug/*.h"
 FILES_${PN} += "/lib/${COMPONENT}${SOLIBS}"
-FILES_${PN}-dev += "/lib/${COMPONENT}${SOLIBSDEV}"
 
+# amxrt dlopens sahtrace by name so we need the non-versioned symlink in the base package
+FILES_${PN} += "/lib/${COMPONENT}${SOLIBSDEV}"
+INSANE_SKIP_${PN} += "dev-so"
