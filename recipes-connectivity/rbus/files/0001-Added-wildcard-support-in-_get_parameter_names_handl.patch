@@ -1,19 +1,18 @@
-From 3c16e0f9e399ec7685d2be7f816881c8cee02f3d Mon Sep 17 00:00:00 2001
+From ee359defc3085eb0dc45009f2f0aa4e28affad8d Mon Sep 17 00:00:00 2001
 From: Igor Plesser <i.plesser@inango-systems.com>
-Date: Mon, 4 Mar 2024 20:17:33 +0600
+Date: Tue, 12 Mar 2024 22:16:15 +0600
 Subject: [PATCH] Added wildcard support in _get_parameter_names_handler
 
-Change-Id: I808535a62dad5ce0a3dd4e43afad7e15d74a45f4
 Signed-off-by: Igor Plesser <i.plesser@inango-systems.com>
 ---
- src/rbus.c | 81 ++++++++++++++++++++++++++++++++++++++++--------------
+ src/rbus/rbus.c | 81 ++++++++++++++++++++++++++++++++++++-------------
  1 file changed, 60 insertions(+), 21 deletions(-)
 
-diff --git a/src/rbus.c b/src/rbus.c
-index de7fd11..2af80b8 100644
---- a/src/rbus.c
-+++ b/src/rbus.c
-@@ -1812,6 +1812,47 @@ static void _get_parameter_names_recurse(elementNode* el, int* count, rbusMessag
+diff --git a/src/rbus/rbus.c b/src/rbus/rbus.c
+index 6834522..834d848 100644
+--- a/src/rbus/rbus.c
++++ b/src/rbus/rbus.c
+@@ -1861,6 +1861,47 @@ static void _get_parameter_names_recurse(elementNode* el, int* count, rbusMessag
      }
  }
  
@@ -61,7 +60,7 @@ index de7fd11..2af80b8 100644
  static void _get_parameter_names_handler (rbusHandle_t handle, rbusMessage request, rbusMessage *response)
  {
      struct _rbusHandle* handleInfo = (struct _rbusHandle*)handle;
-@@ -1820,6 +1861,7 @@ static void _get_parameter_names_handler (rbusHandle_t handle, rbusMessage reque
+@@ -1869,6 +1910,7 @@ static void _get_parameter_names_handler (rbusHandle_t handle, rbusMessage reque
      int32_t getRowNamesOnly = 0;
      //int32_t isCcsp = 0;
      elementNode* el = NULL;
@@ -69,7 +68,7 @@ index de7fd11..2af80b8 100644
      
      rbusMessage_GetString(request, &objName);
      rbusMessage_GetInt32(request, &requestedDepth);
-@@ -1833,18 +1875,20 @@ static void _get_parameter_names_handler (rbusHandle_t handle, rbusMessage reque
+@@ -1882,18 +1924,20 @@ static void _get_parameter_names_handler (rbusHandle_t handle, rbusMessage reque
  
      rbusMessage_Init(response);
  
@@ -98,7 +97,7 @@ index de7fd11..2af80b8 100644
          if(el->type != RBUS_ELEMENT_TYPE_TABLE)
          {
              rbusMessage_SetInt32(*response, (int)RBUS_ERROR_INVALID_INPUT);
-@@ -1873,23 +1917,18 @@ static void _get_parameter_names_handler (rbusHandle_t handle, rbusMessage reque
+@@ -1922,23 +1966,18 @@ static void _get_parameter_names_handler (rbusHandle_t handle, rbusMessage reque
              }
              child = child->nextSibling;
          }
