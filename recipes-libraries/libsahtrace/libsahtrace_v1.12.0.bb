@@ -17,12 +17,6 @@ inherit pkgconfig config-sah-trace
 
 COMPONENT = "libsahtrace"
 
+SOLIBS = ".so*"
 FILES_SOLIBSDEV = ""
-
-FILES_${PN}-dev += "${INCLUDEDIR}/debug/*.h"
-FILES_${PN} += "${LIBDIR}/${COMPONENT}${SOLIBS}"
-#FILES_${PN}-dev += "${LIBDIR}/${COMPONENT}${SOLIBSDEV}"
-
-# fix the issue of libsahtrace not being deployed properly
-FILES_${PN} += "/lib/libsahtrace.so"
 INSANE_SKIP_${PN} += "dev-so"
