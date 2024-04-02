@@ -1,6 +1,6 @@
-
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxb.git;protocol=https;nobranch=1"
-SRCREV = "v4.7.7"
+
+SRCREV = "v4.7.21"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
@@ -10,17 +10,8 @@ LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 COMPONENT = "libamxb"
 
-
-
-DEPENDS += "libamxc"
-DEPENDS += "libamxp"
-DEPENDS += "libamxd"
-DEPENDS += "uriparser"
-
-RDEPENDS_${PN} += "libamxc"
-RDEPENDS_${PN} += "libamxp"
-RDEPENDS_${PN} += "libamxd"
-RDEPENDS_${PN} += "uriparser"
+DEPENDS += "libamxc libamxp libamxd uriparser"
+RDEPENDS_${PN} += "libamxc libamxp libamxd uriparser"
 
 FILES_${PN}-dev += "${INCLUDEDIR}/amxb/*.h"
 FILES_${PN} += "${LIBDIR}/${COMPONENT}${SOLIBS}"

@@ -1,7 +1,6 @@
-
-
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxj.git;protocol=https;nobranch=1"
-SRCREV = "v0.3.60"
+
+SRCREV = "v0.3.63"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
@@ -11,12 +10,8 @@ LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 COMPONENT = "libamxj"
 
-
-DEPENDS += "libamxc"
-DEPENDS += "yajl"
-
-RDEPENDS_${PN} += "libamxc"
-RDEPENDS_${PN} += "yajl"
+DEPENDS += "libamxc yajl"
+RDEPENDS_${PN} += "libamxc yajl"
 
 FILES_${PN}-dev += "${INCLUDEDIR}/amxj/*.h"
 FILES_${PN} += "${LIBDIR}/${COMPONENT}${SOLIBS}"

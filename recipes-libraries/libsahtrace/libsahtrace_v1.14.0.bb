@@ -7,16 +7,20 @@ SUMMARY = "Small and flexible library to enable tracing and logging"
 DESCRIPTION = "This library is created to provide a simple and flexible system wide tracing and debuging functionality. Allow dynamic trace control including tracezones" 
 
 LICENSE += "SAH & BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/components/core/libraries/libsahtrace.git;protocol=https;nobranch=1"
 
-SRCREV = "v1.12.0"
+SRCREV = "v1.14.0"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-sah-trace
 
 COMPONENT = "libsahtrace"
 
-FILES_${PN}-dev += "${INCLUDEDIR}/debug/*.h"
-FILES_${PN} += "${LIBDIR}/${COMPONENT}${SOLIBS}"
-FILES_${PN}-dev += "${LIBDIR}/${COMPONENT}${SOLIBSDEV}"
+FILES_SOLIBSDEV = ""
+
+FILES_${PN}-dev += "${includedir}/debug/*.h"
+FILES_${PN} += "/lib/${COMPONENT}${SOLIBS}"
+FILES_${PN} += "/lib/${COMPONENT}${SOLIBSDEV}"
+
+INSANE_SKIP:${PN} += "dev-so"
