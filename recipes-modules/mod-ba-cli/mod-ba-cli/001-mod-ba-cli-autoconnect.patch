@@ -1,0 +1,19 @@
+diff --git a/config/ba-cli.init b/config/ba-cli.init
+index fc5e7a9..748e82b 100644
+--- a/config/ba-cli.init
++++ b/config/ba-cli.init
+@@ -18,12 +18,7 @@
+ backend autoload /usr/bin/mods/amxb/
+ 
+ # Open connectings ...
+-# connection autoconnect -> currently has some timeout issue when closing the cli, needs investigation
+-# Open PCB connection
+-connection open pcb:/var/run/pcb_sys
+-
+-# Open ubus connection
+-connection open ubus:
++connection autoconnect
+ 
+ # Set mode cli
+ !addon select mod_ba cli
+
