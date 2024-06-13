@@ -8,9 +8,11 @@ DEPENDS = "json-c libubox"
 
 SRC_URI = "\
           git://git.openwrt.org/project/ubus.git;protocol=https;nobranch=1; \
-          file://0001-lua5.3-support.patch \
           file://ubusd.service \
           "
+
+SRC_URI_append_dunfell = "file://0001-lua5.3-support.patch"
+SRC_URI_append_kirkstone = "file://0001-lua5.4-support.patch"
 
 SRCREV = "d35df8adda873dc75d876f72b78e84db8cfa72ee"
 

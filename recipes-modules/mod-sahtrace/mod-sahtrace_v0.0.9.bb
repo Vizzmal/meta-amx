@@ -13,6 +13,7 @@ SRC_URI = "git://gitlab.com/soft.at.home/ambiorix/modules/mod-sahtrace.git;proto
            "
 
 SRCREV = "v0.0.9"
+SRCREV_kirkstone = "06560558f0a368f1612976f07817e092ef0207e1"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-sah-trace
 

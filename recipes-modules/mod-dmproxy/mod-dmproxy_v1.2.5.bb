@@ -11,6 +11,7 @@ LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
 SRC_URI = "git://gitlab.com/prpl-foundation/components/core/modules/mod-dmproxy.git;protocol=https;nobranch=1"
            
 SRCREV = "v1.2.5"
+SRCREV_kirkstone = "6088d7eaf735d1cdec63aaebb47d960d36c64a7e"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix 
 

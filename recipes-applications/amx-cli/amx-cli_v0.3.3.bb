@@ -2,6 +2,7 @@
 
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/applications/amx-cli.git;protocol=https;nobranch=1"
 SRCREV = "v0.3.3"
+SRCREV_kirkstone = "b1ad7569e4d503d847783ad0389cda02f98f6590"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 

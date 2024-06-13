@@ -1,6 +1,7 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxb.git;protocol=https;nobranch=1"
 
 SRCREV = "v4.7.21"
+SRCREV_kirkstone = "8ea94898dc617f302a5877118d05060aba4a5624"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 

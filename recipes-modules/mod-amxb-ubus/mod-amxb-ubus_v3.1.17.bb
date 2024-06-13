@@ -2,6 +2,7 @@
 
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/modules/amxb_backends/amxb_ubus.git;protocol=https;nobranch=1"
 SRCREV = "v3.1.17"
+SRCREV_kirkstone = "6d1cca61f700647225e0e56adae1c21507346be7"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 

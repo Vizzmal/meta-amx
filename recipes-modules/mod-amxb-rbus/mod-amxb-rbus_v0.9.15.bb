@@ -3,6 +3,7 @@ SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/modules/amxb_bac
             "
 
 SRCREV = "v0.9.15"
+SRCREV_kirkstone = "543a6af5686e9c7aa27be737d4cbb6c662c66b8f"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
