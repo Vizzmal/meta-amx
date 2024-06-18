@@ -1,14 +1,13 @@
 SUMMARY = "Amxb Rbus Backend"
-SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/modules/amxb_backends/amxb_rbus.git;protocol=https;nobranch=1 \
+SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/modules/amxb_backends/amxb_rbus.git;protocol=https;branch=dev/test_merge \
             "
-
-SRCREV = "v0.9.15"
-SRCREV_kirkstone = "543a6af5686e9c7aa27be737d4cbb6c662c66b8f"
+SRCREV = "3d0b726d8d31821c7a89fc59a038cd950bb27608"
+SRCREV_kirkstone = "3d0b726d8d31821c7a89fc59a038cd950bb27608"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=4b8fdf4763a3126f51e6c46f230c203d"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=cd9db409406fd4c7234d852479547016"
 
 COMPONENT = "mod-amxb-rbus"
 
