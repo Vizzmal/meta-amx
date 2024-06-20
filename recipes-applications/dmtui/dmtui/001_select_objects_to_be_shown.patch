@@ -1,0 +1,15 @@
+diff --git a/odl/dmtui.odl b/odl/dmtui.odl
+index ec67461..39d5a34 100755
+--- a/odl/dmtui.odl
++++ b/odl/dmtui.odl
+@@ -4,6 +4,10 @@
+     ubus = {
+         watch-ubus-events = true
+     };
++
++    objects = [
++        "Device."
++    ];
+ }
+ 
+ import "${name}.so" as "${name}";
