@@ -3,6 +3,10 @@ SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/modules/amx_cli/
 SRCREV = "v0.9.0"
 SRCREV_kirkstone = "9ff97d41af48739eb3d6629301eea9a2caab5c8d"
 S = "${WORKDIR}/git"
+
+FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
+SRC_URI += "file://001-mod-ba-cli-autoconnect.patch"
+
 inherit pkgconfig config-ambiorix
 
 SUMMARY = "Bus Agnostic Interactive CLI"

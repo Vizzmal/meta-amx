@@ -1,13 +1,14 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxrt.git;protocol=https;nobranch=1"
 
-SRCREV = "v0.3.4"
-SRCREV_kirkstone = "53e031c35338bc21e86a8a0dfc6e71d122dfa7ed"
+SRCREV = "v0.4.1"
+SRCREV_kirkstone = "f1452c15044405024219ed21dcfc33edaf0af6ca"
+
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
 SUMMARY = "Common patterns implementation"
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=cd9db409406fd4c7234d852479547016"
 
 COMPONENT = "libamxrt"
 
