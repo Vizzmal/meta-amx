@@ -1,18 +1,43 @@
 diff --git a/config/ba-cli.init b/config/ba-cli.init
-index fc5e7a9..748e82b 100644
+index fc5e7a9..987ba44 100644
 --- a/config/ba-cli.init
 +++ b/config/ba-cli.init
-@@ -18,12 +18,7 @@
+@@ -1,13 +1,15 @@
+ !amx silent true
+
+-#                   _  ___  ____
+-#  _ __  _ __ _ __ | |/ _ \/ ___|
+-# | '_ \| '__| '_ \| | | | \___ \
+-# | |_) | |  | |_) | | |_| |___) |
+-# | .__/|_|  | .__/|_|\___/|____/
+-# |_|        |_| based on OpenWrt
++#                   _ _____  _____  _  __
++#                  | |  __ \|  __ \| |/ /
++#  _ __  _ __ _ __ | | |__) | |  | | ' /
++# | '_ \| '__| '_ \| |  _  /| |  | |  <
++# | |_) | |  | |_) | | | \ \| |__| | . \
++# | .__/|_|  | .__/|_|_|  \_\_____/|_|\_\
++# | |        | |
++# |_|        |_| based on RDK-B
+ # -----------------------------------------------------
+-# Bus Agnostic CLI
++# Bus Agnostic CLI - powered by Ambiorix
+ # -----------------------------------------------------
+
+ #
+@@ -17,13 +19,8 @@
+ # Load all available back-ends
  backend autoload /usr/bin/mods/amxb/
- 
- # Open connectings ...
+
+-# Open connectings ...
 -# connection autoconnect -> currently has some timeout issue when closing the cli, needs investigation
 -# Open PCB connection
 -connection open pcb:/var/run/pcb_sys
 -
 -# Open ubus connection
 -connection open ubus:
++# Open connections ...
 +connection autoconnect
- 
+
  # Set mode cli
  !addon select mod_ba cli

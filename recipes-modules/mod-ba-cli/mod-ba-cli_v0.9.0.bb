@@ -1,3 +1,9 @@
+SUMMARY = "Bus Agnostic Interactive CLI"
+DESCRIPTION = "Bus Agnostic Interactive Command Line Interface"
+
+LICENSE = "BSD-2-Clause-Patent"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
+
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/modules/amx_cli/mod-ba-cli.git;protocol=https;nobranch=1"
 
 SRCREV = "v0.9.0"
@@ -5,13 +11,13 @@ SRCREV_kirkstone = "9ff97d41af48739eb3d6629301eea9a2caab5c8d"
 S = "${WORKDIR}/git"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
-SRC_URI += "file://001-mod-ba-cli-autoconnect.patch"
+
+SRC_URI += " \
+    file://001-mod-ba-cli-autoconnect.patch \
+    file://002-mod-ba-cli-no-logo.patch \
+"
 
 inherit pkgconfig config-ambiorix
-
-SUMMARY = "Bus Agnostic Interactive CLI"
-LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 COMPONENT = "mod-ba-cli"
 
