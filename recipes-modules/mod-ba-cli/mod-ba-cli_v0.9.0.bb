@@ -15,6 +15,9 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 SRC_URI += " \
     file://001-mod-ba-cli-autoconnect.patch \
     file://002-mod-ba-cli-no-logo.patch \
+    file://003-mod-ba-cli-configurable-timeout.patch \
+    file://004-mod-ba-cli-invalid-path-check.patch \
+    file://005-mod-ba-cli-rbus-variables.patch \
 "
 
 inherit pkgconfig config-ambiorix

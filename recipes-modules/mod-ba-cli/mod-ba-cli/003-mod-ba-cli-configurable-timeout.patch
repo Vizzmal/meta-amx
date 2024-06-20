@@ -1,0 +1,129 @@
+diff --git a/include_priv/mod_pcb_cli_common.h b/include_priv/mod_pcb_cli_common.h
+index c35f2d7..c7977a7 100644
+--- a/include_priv/mod_pcb_cli_common.h
++++ b/include_priv/mod_pcb_cli_common.h
+@@ -89,6 +89,8 @@ bool mod_pcb_cli_verify_params(amxb_bus_ctx_t* ctx,
+                                const char* obj_path,
+                                amxc_var_t* params);
+ 
++int32_t mod_pcb_cli_get_timeout(amxt_tty_t* tty);
++
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/src/mod_pcb_cli_cmd_add.c b/src/mod_pcb_cli_cmd_add.c
+index 1c2ed69..e4c96ac 100644
+--- a/src/mod_pcb_cli_cmd_add.c
++++ b/src/mod_pcb_cli_cmd_add.c
+@@ -112,6 +112,7 @@ int mod_pcb_cli_add(amxt_tty_t* tty,
+     amxc_var_t data;
+     amxc_var_t values;
+     int rv = 0;
++    int32_t timeout = mod_pcb_cli_get_timeout(tty);
+ 
+     amxc_var_init(&data);
+     amxc_var_init(&values);
+@@ -127,7 +128,7 @@ int mod_pcb_cli_add(amxt_tty_t* tty,
+         amxt_tty_errorf(tty, "permission denied %s\n", path);
+         goto exit;
+     }
+-    rv = amxb_add(bus_ctx, path, 0, NULL, &values, &data, 5);
++    rv = amxb_add(bus_ctx, path, 0, NULL, &values, &data, timeout);
+ 
+     if(rv != 0) {
+         amxt_tty_errorf(tty, "add %s failed (%d)\n", path, rv);
+diff --git a/src/mod_pcb_cli_cmd_del.c b/src/mod_pcb_cli_cmd_del.c
+index 2cdeab1..1033b6b 100644
+--- a/src/mod_pcb_cli_cmd_del.c
++++ b/src/mod_pcb_cli_cmd_del.c
+@@ -117,6 +117,7 @@ int mod_pcb_cli_del(amxt_tty_t* tty,
+     amxc_var_t data;
+     const amxc_llist_t* del_paths = NULL;
+     int rv = 0;
++    int32_t timeout = mod_pcb_cli_get_timeout(tty);
+ 
+     amxc_var_init(&data);
+ 
+@@ -125,7 +126,7 @@ int mod_pcb_cli_del(amxt_tty_t* tty,
+         amxt_tty_errorf(tty, "permission denied %s\n", path);
+         goto exit;
+     }
+-    rv = amxb_del(bus_ctx, path, 0, NULL, &data, 5);
++    rv = amxb_del(bus_ctx, path, 0, NULL, &data, timeout);
+ 
+     if(rv != 0) {
+         amxt_tty_errorf(tty, "del %s failed (%d)\n", path, rv);
+diff --git a/src/mod_pcb_cli_cmd_get.c b/src/mod_pcb_cli_cmd_get.c
+index 543850b..998e16a 100644
+--- a/src/mod_pcb_cli_cmd_get.c
++++ b/src/mod_pcb_cli_cmd_get.c
+@@ -189,6 +189,8 @@ int mod_pcb_cli_get(amxt_tty_t* tty,
+     char* acl_file = NULL;
+     int32_t depth = INT32_MAX;
+     amxd_path_t p;
++    int32_t timeout = mod_pcb_cli_get_timeout(tty);
++
+     amxd_path_init(&p, path);
+     amxc_var_init(&data);
+ 
+@@ -211,9 +213,9 @@ int mod_pcb_cli_get(amxt_tty_t* tty,
+ 
+     if(mod_pcb_cli_acl_enabled()) {
+         acl_file = mod_pcb_cli_get_acl_file();
+-        rv = amxa_get(bus_ctx, path, acl_file, depth, &data, 5);
++        rv = amxa_get(bus_ctx, path, acl_file, depth, &data, timeout);
+     } else {
+-        rv = amxb_get(bus_ctx, path, depth, &data, 5);
++        rv = amxb_get(bus_ctx, path, depth, &data, timeout);
+     }
+     if(rv != 0) {
+         amxt_tty_errorf(tty, "get %s failed (%d)\n", path, rv);
+diff --git a/src/mod_pcb_cli_cmd_set.c b/src/mod_pcb_cli_cmd_set.c
+index 2c2b787..709a906 100644
+--- a/src/mod_pcb_cli_cmd_set.c
++++ b/src/mod_pcb_cli_cmd_set.c
+@@ -118,6 +118,7 @@ static int mod_pcb_cli_set(amxt_tty_t* tty,
+                            amxc_var_t* values) {
+     amxc_var_t data;
+     int rv = 0;
++    int32_t timeout = mod_pcb_cli_get_timeout(tty);
+ 
+     amxc_var_init(&data);
+ 
+@@ -133,7 +134,7 @@ static int mod_pcb_cli_set(amxt_tty_t* tty,
+             amxt_tty_errorf(tty, "permission denied %s\n", path);
+         } else {
+             rv = amxb_set(bus_ctx, amxd_path_get(&p, AMXD_OBJECT_TERMINATE),
+-                          &v, &data, 5);
++                          &v, &data, timeout);
+         }
+         amxc_var_clean(&v);
+         amxd_path_clean(&p);
+@@ -143,7 +144,7 @@ static int mod_pcb_cli_set(amxt_tty_t* tty,
+             amxt_tty_errorf(tty, "permission denied %s\n", path);
+             goto exit;
+         }
+-        rv = amxb_set(bus_ctx, path, values, &data, 5);
++        rv = amxb_set(bus_ctx, path, values, &data, timeout);
+     }
+ 
+     if(rv != 0) {
+diff --git a/src/mod_pcb_cli_common.c b/src/mod_pcb_cli_common.c
+index 4d1a4ee..2e9aded 100644
+--- a/src/mod_pcb_cli_common.c
++++ b/src/mod_pcb_cli_common.c
+@@ -264,3 +264,14 @@ bool mod_pcb_cli_verify_params(amxb_bus_ctx_t* ctx,
+ exit:
+     return allowed;
+ }
++
++int32_t mod_pcb_cli_get_timeout(amxt_tty_t* tty) {
++    amxc_var_t* timeout = amxt_tty_get_config(tty, "timeout");
++    int32_t timeout_value = 30;
++
++    if (timeout != NULL) {
++        timeout_value = GET_UINT32(timeout, NULL);
++    }
++
++    return timeout_value;
++}

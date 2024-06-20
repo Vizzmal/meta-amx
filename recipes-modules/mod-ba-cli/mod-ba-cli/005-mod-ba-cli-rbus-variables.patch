@@ -1,0 +1,14 @@
+diff --git a/config/ba-cli.init b/config/ba-cli.init
+index fc5e7a9..08a4a1e 100644
+--- a/config/ba-cli.init
++++ b/config/ba-cli.init
+@@ -33,6 +33,9 @@ connection open ubus:
+ !amx variable connection="*"
+ !amx variable acl-enabled=false
+ !amx variable acl-dir="/cfg/etc/acl/"
++!amx variable raw-event=false
++!amx variable rbus.skip-verify-type=true
++!amx variable rbus.use-amx-calls=false
+ 
+ # Define some aliases
+ !amx alias printenv "!amx variable"

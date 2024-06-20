@@ -4,7 +4,7 @@ index fc5e7a9..987ba44 100644
 +++ b/config/ba-cli.init
 @@ -1,13 +1,15 @@
  !amx silent true
-
+ 
 -#                   _  ___  ____
 -#  _ __  _ __ _ __ | |/ _ \/ ___|
 -# | '_ \| '__| '_ \| | | | \___ \
@@ -23,12 +23,12 @@ index fc5e7a9..987ba44 100644
 -# Bus Agnostic CLI
 +# Bus Agnostic CLI - powered by Ambiorix
  # -----------------------------------------------------
-
+ 
  #
 @@ -17,13 +19,8 @@
  # Load all available back-ends
  backend autoload /usr/bin/mods/amxb/
-
+ 
 -# Open connectings ...
 -# connection autoconnect -> currently has some timeout issue when closing the cli, needs investigation
 -# Open PCB connection
@@ -38,6 +38,6 @@ index fc5e7a9..987ba44 100644
 -connection open ubus:
 +# Open connections ...
 +connection autoconnect
-
+ 
  # Set mode cli
  !addon select mod_ba cli
