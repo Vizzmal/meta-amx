@@ -1,7 +1,7 @@
 SUMMARY = "Amxb Rbus Backend"
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/modules/amxb_backends/amxb_rbus.git;protocol=https;nobranch=1 \
             "
-SRCREV = "c50421520968a75dd793288a6c3991efd0f66cbd"
+SRCREV = "1.3.1"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
