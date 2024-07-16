@@ -18,6 +18,7 @@ SRC_URI += " \
     file://003-mod-ba-cli-configurable-timeout.patch \
     file://004-mod-ba-cli-invalid-path-check.patch \
     file://005-mod-ba-cli-rbus-variables.patch \
+    file://006-mod-ba-cli-parse-empty-string.patch \
 "
 
 inherit pkgconfig config-ambiorix
