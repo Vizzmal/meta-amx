@@ -7,12 +7,12 @@ SUMMARY = "Small and flexible library to enable tracing and logging"
 DESCRIPTION = "This library is created to provide a simple and flexible system wide tracing and debuging functionality. Allow dynamic trace control including tracezones" 
 
 LICENSE += "SAH & BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=cd9db409406fd4c7234d852479547016"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/components/core/libraries/libsahtrace.git;protocol=https;nobranch=1"
 
-SRCREV_kirkstone = "106a478922ba263b6fab0624afccd95744b0bdad"
-SRCREV = "v1.14.0"
+SRCREV_kirkstone = "435fdd2e774d804c4c95c39175fb885043a65837"
+SRCREV = "v1.15.0"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-sah-trace
 
