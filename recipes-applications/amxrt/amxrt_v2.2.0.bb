@@ -14,4 +14,7 @@ COMPONENT = "amxrt"
 DEPENDS += "libamxc libamxb libamxd libamxj libamxp libamxo libamxrt libevent yajl"
 RDEPENDS_${PN} += "libamxc libamxb libamxd libamxj libamxp libamxo libamxrt libevent yajl"
 
-FILES_${PN} += "${BINDIR}/${COMPONENT}"
+FILES_${PN} += " \
+    ${BINDIR}/${COMPONENT} \
+    ${libdir}/amx/scripts/amx_init_functions.sh \
+"
