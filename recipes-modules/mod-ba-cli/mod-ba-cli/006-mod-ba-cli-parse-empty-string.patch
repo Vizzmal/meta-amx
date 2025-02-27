@@ -1,0 +1,14 @@
+diff --git a/src/mod_pcb_cli_cmd_set.c b/src/mod_pcb_cli_cmd_set.c
+index 2c2b787..6095ed1 100644
+--- a/src/mod_pcb_cli_cmd_set.c
++++ b/src/mod_pcb_cli_cmd_set.c
+@@ -172,6 +172,9 @@ int mod_pcb_cli_set_primitive(amxt_tty_t* tty,
+         amxt_tty_errorf(tty, "Syntax error\n");
+         goto exit;
+     }
++    if (amxc_var_is_null(&values)) {
++        amxc_var_set(cstring_t, &values, "");
++    }
+ 
+     rv = mod_pcb_cli_set(tty, bus_ctx, path, &values);
+ 
