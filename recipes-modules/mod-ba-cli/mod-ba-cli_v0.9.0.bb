@@ -6,8 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/modules/amx_cli/mod-ba-cli.git;protocol=https;nobranch=1"
 
-SRCREV = "v0.9.0"
-SRCREV_kirkstone = "9ff97d41af48739eb3d6629301eea9a2caab5c8d"
+SRCREV = "9ff97d41af48739eb3d6629301eea9a2caab5c8d"
 S = "${WORKDIR}/git"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
