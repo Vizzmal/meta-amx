@@ -1,13 +1,12 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxo.git;protocol=https;nobranch=1"
 
-SRCREV = "v5.0.2"
-SRCREV_kirkstone = "f5f1dcc370e794fe3e70554176317d756d650b0a"
+SRCREV = "d94c245767f17c0c5211d4d2c100e15671ae7692"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
 SUMMARY = "Ambiorix Object Definition Language library"
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=cd9db409406fd4c7234d852479547016"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=f8eaa5ae328592b1346db42ce2936d90"
 
 COMPONENT = "libamxo"
 

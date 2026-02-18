@@ -1,13 +1,12 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/core/modules/mod-dmext.git;protocol=https;nobranch=1"
            
-SRCREV = "v0.6.0"
-SRCREV_kirkstone = "79765700309ad73508dde94f26d56a4e4672f5ee"
+SRCREV = "c91ed5782632b6b6184e86d5765db4a690e722ee"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix 
 
 SUMMARY = "Data model extension module"
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=f8eaa5ae328592b1346db42ce2936d90"
 
 COMPONENT = "mod-dmext"
 

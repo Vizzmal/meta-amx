@@ -1,17 +1,16 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/netmodel/modules/mod-netmodel.git;protocol=https;nobranch=1"
 
-SRCREV = "v0.5.2"
-SRCREV_kirkstone = "523cd8a8e1e67ffac93e8b6e26b6d36a5f074973"
+SRCREV = "2f12761096fa064eb0cbabbac84af7fc72cef821"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
 SUMMARY = "Module to populate NetModel"
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=cd9db409406fd4c7234d852479547016"
 
 COMPONENT = "mod-netmodel"
 
-DEPENDS += "libamxc libamxp libamxb libamxo libsahtrace"
+DEPENDS += "libamxc libamxp libamxb libamxo libsahtrace libnetmodel"
 
 FILES_${PN} += "${libdir}/amx/modules/${COMPONENT}${SOLIBSDEV}"
 FILES_${PN} += "${libdir}/amx/modules/${COMPONENT}${SOLIBS}"

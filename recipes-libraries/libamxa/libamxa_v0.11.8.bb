@@ -1,12 +1,12 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxa.git;protocol=https;nobranch=1"
 
-SRCREV = "3d28edc5fde329ccad86619f8aeb0a7e47cc6802"
+SRCREV = "526c68aa8b7e871eaa5e20ed4422c797886f2a74"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
 SUMMARY = "Access control verification"
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=cd9db409406fd4c7234d852479547016"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=f8eaa5ae328592b1346db42ce2936d90"
 
 COMPONENT = "libamxa"
 
