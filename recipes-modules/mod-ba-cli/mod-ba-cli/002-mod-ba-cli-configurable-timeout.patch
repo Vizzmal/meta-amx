@@ -12,7 +12,7 @@ index c35f2d7..c7977a7 100644
  }
  #endif
 diff --git a/src/mod_pcb_cli_cmd_add.c b/src/mod_pcb_cli_cmd_add.c
-index 1c2ed69..e4c96ac 100644
+index 147fc5a..2900560 100644
 --- a/src/mod_pcb_cli_cmd_add.c
 +++ b/src/mod_pcb_cli_cmd_add.c
 @@ -112,6 +112,7 @@ int mod_pcb_cli_add(amxt_tty_t* tty,
@@ -31,9 +31,9 @@ index 1c2ed69..e4c96ac 100644
 +    rv = amxb_add(bus_ctx, path, 0, NULL, &values, &data, timeout);
  
      if(rv != 0) {
-         amxt_tty_errorf(tty, "add %s failed (%d)\n", path, rv);
+         amxt_tty_errorf(tty, "add %s failed (%d - %s)\n",
 diff --git a/src/mod_pcb_cli_cmd_del.c b/src/mod_pcb_cli_cmd_del.c
-index 2cdeab1..1033b6b 100644
+index 7e21ad2..929021a 100644
 --- a/src/mod_pcb_cli_cmd_del.c
 +++ b/src/mod_pcb_cli_cmd_del.c
 @@ -117,6 +117,7 @@ int mod_pcb_cli_del(amxt_tty_t* tty,
@@ -52,34 +52,41 @@ index 2cdeab1..1033b6b 100644
 +    rv = amxb_del(bus_ctx, path, 0, NULL, &data, timeout);
  
      if(rv != 0) {
-         amxt_tty_errorf(tty, "del %s failed (%d)\n", path, rv);
+         amxt_tty_errorf(tty, "del %s failed (%d - %s)\n", path, rv, amxd_status_string((amxd_status_t) rv));
 diff --git a/src/mod_pcb_cli_cmd_get.c b/src/mod_pcb_cli_cmd_get.c
-index 543850b..998e16a 100644
+index 44b724e..ac14f0c 100644
 --- a/src/mod_pcb_cli_cmd_get.c
 +++ b/src/mod_pcb_cli_cmd_get.c
-@@ -189,6 +189,8 @@ int mod_pcb_cli_get(amxt_tty_t* tty,
-     char* acl_file = NULL;
+@@ -190,6 +190,8 @@ int mod_pcb_cli_get(amxt_tty_t* tty,
      int32_t depth = INT32_MAX;
+     char* filter = NULL;
      amxd_path_t p;
 +    int32_t timeout = mod_pcb_cli_get_timeout(tty);
 +
      amxd_path_init(&p, path);
      amxc_var_init(&data);
  
-@@ -211,9 +213,9 @@ int mod_pcb_cli_get(amxt_tty_t* tty,
- 
+@@ -221,9 +223,9 @@ int mod_pcb_cli_get(amxt_tty_t* tty,
+     filter = amxt_cmd_take_all(cmd);
      if(mod_pcb_cli_acl_enabled()) {
          acl_file = mod_pcb_cli_get_acl_file();
--        rv = amxa_get(bus_ctx, path, acl_file, depth, &data, 5);
-+        rv = amxa_get(bus_ctx, path, acl_file, depth, &data, timeout);
+-        rv = amxa_get_filtered(bus_ctx, path, filter, acl_file, depth, &data, 5);
++        rv = amxa_get_filtered(bus_ctx, path, filter, acl_file, depth, &data, timeout);
      } else {
--        rv = amxb_get(bus_ctx, path, depth, &data, 5);
-+        rv = amxb_get(bus_ctx, path, depth, &data, timeout);
+-        rv = amxb_get_filtered(bus_ctx, path, filter, depth, &data, 5);
++        rv = amxb_get_filtered(bus_ctx, path, filter, depth, &data, timeout);
      }
      if(rv != 0) {
-         amxt_tty_errorf(tty, "get %s failed (%d)\n", path, rv);
+         amxt_tty_errorf(tty, "get %s failed (%d - %s)\n", path, rv, amxd_status_string((amxd_status_t) rv));
+@@ -305,4 +307,4 @@ void mod_pcb_cli_subscriptions_init(void) {
+ 
+ void mod_pcb_cli_subscriptions_clean(void) {
+     amxc_llist_clean(&subscriptions, mod_pcb_cli_free_sub_info);
+-}
+\ No newline at end of file
++}
 diff --git a/src/mod_pcb_cli_cmd_set.c b/src/mod_pcb_cli_cmd_set.c
-index 2c2b787..709a906 100644
+index ec398cb..77b9949 100644
 --- a/src/mod_pcb_cli_cmd_set.c
 +++ b/src/mod_pcb_cli_cmd_set.c
 @@ -118,6 +118,7 @@ static int mod_pcb_cli_set(amxt_tty_t* tty,
@@ -109,10 +116,10 @@ index 2c2b787..709a906 100644
  
      if(rv != 0) {
 diff --git a/src/mod_pcb_cli_common.c b/src/mod_pcb_cli_common.c
-index 4d1a4ee..2e9aded 100644
+index 5c6805f..b287ce0 100644
 --- a/src/mod_pcb_cli_common.c
 +++ b/src/mod_pcb_cli_common.c
-@@ -264,3 +264,14 @@ bool mod_pcb_cli_verify_params(amxb_bus_ctx_t* ctx,
+@@ -268,3 +268,14 @@ bool mod_pcb_cli_verify_params(amxb_bus_ctx_t* ctx,
  exit:
      return allowed;
  }

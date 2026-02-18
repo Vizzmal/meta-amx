@@ -7,13 +7,12 @@ SUMMARY = "Module wrapper to enable tracing and logging"
 DESCRIPTION = "Module wrapper for a small and flexible library to enable tracing and logging"
 
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=6bb6609ec7c25caf8b7b0eb6ed4480cf"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=cd9db409406fd4c7234d852479547016"
 
 SRC_URI = "git://gitlab.com/soft.at.home/ambiorix/modules/mod-sahtrace.git;protocol=https;nobranch=1 \
            "
 
-SRCREV = "v0.0.9"
-SRCREV_kirkstone = "06560558f0a368f1612976f07817e092ef0207e1"
+SRCREV = "b2b06921ac2eb68eac3b60438462088a4fb8928e"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-sah-trace
 

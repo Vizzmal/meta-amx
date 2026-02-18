@@ -1,13 +1,12 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxc.git;protocol=https;nobranch=1"
 
-SRCREV = "v2.1.0"
-SRCREV_kirkstone = "2b1e9463b6a56fe873d2b1875917a73446c47397"
+SRCREV = "d3573ebd1fb291dfb68254c58d3d697b0dfeff75"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
 SUMMARY = "Libamxc is a library containing data containers, implemented in ansi C (C99)."
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=cd9db409406fd4c7234d852479547016"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=f8eaa5ae328592b1346db42ce2936d90"
 
 COMPONENT = "libamxc"
 

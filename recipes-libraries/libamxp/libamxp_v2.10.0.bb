@@ -1,12 +1,12 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxp.git;protocol=https;nobranch=1"
 
-SRCREV = "bc57c155a62a627071fe10fbf4d7285cd9eb96fd"
+SRCREV = "9d16f87bdbf87043e449551be074798d669463be"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix
 
 SUMMARY = "Common patterns implementation"
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=cd9db409406fd4c7234d852479547016"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=f8eaa5ae328592b1346db42ce2936d90"
 
 COMPONENT = "libamxp"
 

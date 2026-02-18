@@ -17,8 +17,8 @@ SRC_URI = "\
     file://0001-lua5.3-support.patch \
 "
 
-SRCREV = "7da66430de3fc235bfc6ebb0b85fb90ea246138d"
-PV = "1.0.2+git${SRCPV}"
+SRCREV = "49056d178f42da98048a5d4c23f83a6f6bc6dd80"
+PV = "1.0.3+git${SRCPV}"
 
 S = "${WORKDIR}/git"
 
