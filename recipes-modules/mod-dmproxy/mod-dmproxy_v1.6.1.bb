@@ -10,7 +10,7 @@ LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=f8eaa5ae328592b1346db42ce2936d90"
 SRC_URI = "git://gitlab.com/prpl-foundation/components/core/modules/mod-dmproxy.git;protocol=https;nobranch=1"
            
-SRCREV = "db0a46f961fbcfba12b40fa209722853c2cd4b3f"
+SRCREV = "074f73beffb249d30d1009670a5aa42e59c12869"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix 
 
