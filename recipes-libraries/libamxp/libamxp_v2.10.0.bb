@@ -1,4 +1,7 @@
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
+
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxp.git;protocol=https;nobranch=1"
+SRC_URI:append += " file://0001-fix-subproc-wait-timeout.patch"
 
 SRCREV = "9d16f87bdbf87043e449551be074798d669463be"
 S = "${WORKDIR}/git"
