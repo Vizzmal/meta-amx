@@ -1,4 +1,7 @@
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 SRC_URI = "git://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxrt.git;protocol=https;nobranch=1"
+
+SRC_URI:append += " file://0001-libamxrt-rbus-auto-detect.patch"
 
 SRCREV = "965ab4ec569247527e8a21f8c4de49d7aa2d5eb5"
 
