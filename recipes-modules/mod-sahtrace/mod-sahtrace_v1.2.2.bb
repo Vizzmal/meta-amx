@@ -9,7 +9,7 @@ DESCRIPTION = "Module wrapper for a small and flexible library to enable tracing
 LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=cd9db409406fd4c7234d852479547016"
 
-SRC_URI = "git://gitlab.com/soft.at.home/ambiorix/modules/mod-sahtrace.git;protocol=https;nobranch=1 \
+SRC_URI = "git://gitlab.com/prpl-foundation/components/core/modules/mod-sahtrace.git;protocol=https;nobranch=1 \
            "
 
 SRCREV = "b2b06921ac2eb68eac3b60438462088a4fb8928e"
