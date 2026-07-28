@@ -1,0 +1,30 @@
+diff --git a/src/amxp_subproc.c b/src/amxp_subproc.c
+index 315d018..d3d699a 100644
+--- a/src/amxp_subproc.c
++++ b/src/amxp_subproc.c
+@@ -549,7 +549,24 @@ int amxp_subproc_wait(amxp_subproc_t* subproc, int timeout_msec) {
+     when_failed(err, exit);
+ 
+     while(amxp_subproc_is_running(subproc)) {
+-        err = poll(&pollfd, 1, remaining_timeout_msec);
++#ifdef FEATURE_RDKB
++        /*
++         * Child exit is usually noticed via poll(signalfd) and amxp_syssig_read() -> SIGCHLD ->
++         * waitpid(-1). If that is slow or misses, we can hit the wait timeout even though the
++         * child already exited. As a fix call waitpid(this child, WNOHANG) each time: quick check if
++         * it finished; does not block and wait until time out is reached.
++         */
++	if(subproc->pid > 0) {
++            int wstatus = 0;
++            pid_t w = waitpid(subproc->pid, &wstatus, WNOHANG);
++            if(w == subproc->pid) {
++                amxp_subproc_child_status(subproc, wstatus);
++                break;
++            }
++        }
++#endif
++
++	err = poll(&pollfd, 1, remaining_timeout_msec);
+         if(err == 0) {
+             retval = 1;
+             goto exit;

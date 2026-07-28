@@ -1,0 +1,59 @@
+diff --git a/src/imtp_connection.c b/src/imtp_connection.c
+index cafd7e3..4a8a60c 100644
+--- a/src/imtp_connection.c
++++ b/src/imtp_connection.c
+@@ -72,6 +72,10 @@
+ 
+ static amxc_llist_t con_list;
+ 
++static bool imtp_errno_would_block(void) {
++    return (errno == EAGAIN) || (errno == EWOULDBLOCK);
++}
++
+ static int imtp_connection_empty(imtp_connection_t** icon) {
+     int retval = -1;
+ 
+@@ -204,6 +208,10 @@ static int imtp_connection_read_part(imtp_connection_t* icon, int len) {
+         read_len = read(icon->fd, icon->buffer + icon->read_len, len);
+     }
+     if(read_len <= 0) {
++        if((read_len < 0) && imtp_errno_would_block()) {
++            retval = 1;
++            goto exit;
++        }
+         imtp_buffer_reset(icon);
+         retval = -1;
+         goto exit;
+@@ -271,7 +279,13 @@ static int imtp_connection_read_msg_impl(imtp_connection_t* icon, struct msghdr*
+ 
+     read_len = recvmsg(icon->fd, msg, MSG_DONTWAIT);
+ 
+-    when_true(read_len <= 0, exit);
++    if(read_len < 0) {
++        if(imtp_errno_would_block()) {
++            retval = 1;
++        }
++        goto exit;
++    }
++    when_true(read_len == 0, exit);
+ 
+     retval = 0;
+ exit:
+@@ -653,7 +667,16 @@ int imtp_connection_read_frame_fd(imtp_connection_t* icon,
+ 
+     if(icon->read_len < prefix_size + length_size) {
+         int amount = recvmsg(icon->fd, &msg, MSG_DONTWAIT);
+-        if(amount <= 0) {
++        if(amount < 0) {
++            if(imtp_errno_would_block()) {
++                retval = 1;
++                goto exit;
++            }
++            retval = -1;
++            imtp_buffer_reset(icon);
++            goto exit;
++        }
++        if(amount == 0) {
+             retval = -1;
+             imtp_buffer_reset(icon);
+             goto exit;

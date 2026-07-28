@@ -1,0 +1,16 @@
+diff --git a/src/amxb_usp_handler.c b/src/amxb_usp_handler.c
+index b32be8a..880577c 100644
+--- a/src/amxb_usp_handler.c
++++ b/src/amxb_usp_handler.c
+@@ -189,6 +189,11 @@ int amxb_usp_handle_read(amxb_usp_t* ctx) {
+     if(retval == -2) {
+         retval = USP_ERR_RESOURCES_EXCEEDED;
+     }
++    // EAGAIN: keep connection, resume on next event
++    if(retval == 1) {
++        retval = 0;
++        goto exit;
++    }
+     when_failed(retval, exit);
+ 
+     tlv_pbuf = imtp_frame_get_first_tlv(frame, imtp_tlv_type_protobuf_bytes);

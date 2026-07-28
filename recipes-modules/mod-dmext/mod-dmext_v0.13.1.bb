@@ -1,6 +1,6 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/components/core/modules/mod-dmext.git;protocol=https;nobranch=1"
            
-SRCREV = "c91ed5782632b6b6184e86d5765db4a690e722ee"
+SRCREV = "c42c402ec2c40a6cdbe912b91952c00ae5cbb885"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-ambiorix 
 

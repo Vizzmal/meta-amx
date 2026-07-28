@@ -1,0 +1,19 @@
+diff --git a/src/amxrt_connections.c b/src/amxrt_connections.c
+index f70d496..4919f73 100644
+--- a/src/amxrt_connections.c
++++ b/src/amxrt_connections.c
+@@ -272,6 +272,14 @@ static void amxrt_add_known_uris(amxc_var_t* uris) {
+             }
+         }
+     }
++
++    if(amxb_be_get_info("rbus") != NULL) {
++        if(stat("/tmp/rtrouted", &sb) == 0) {
++            if(!amxrt_list_contains(uris, "rbus:")) {
++                amxc_var_add(cstring_t, uris, "rbus:");
++            }
++        }
++    }
+ }
+ 
+ static void amxrt_set_backend_setting(amxc_var_t* config,
